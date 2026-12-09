@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meme Generator</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; background: #fafafa; color: #222; }
+  h1 { text-align: center; }
+  form { display: grid; gap: .8rem; background: #fff; padding: 1.2rem; border: 1px solid #ddd; border-radius: 10px; }
+  input[type=text], input[type=file] { padding: .5rem; font-size: 1rem; }
+  button { padding: .7rem; font-size: 1.1rem; background: #ff5722; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+  .error { color: #b00020; text-align: center; }
+  .result { text-align: center; margin-top: 1.5rem; }
+  .result img { max-width: 100%; border-radius: 8px; }
+  footer { margin-top: 2rem; text-align: center; font-size: .9rem; background: #0db7ed; color: #fff; padding: .6rem; border-radius: 8px; }
+</style>
+</head>
+<body>
+<h1>Meme Generator</h1>
+<form method="post" enctype="multipart/form-data">
+  <label>Image <input type="file" name="image" accept="image/*" required></label>
+  <label>Top text <input type="text" name="top_text" placeholder="TOP TEXT"></label>
+  <label>Bottom text <input type="text" name="bottom_text" placeholder="BOTTOM TEXT"></label>
+  <button type="submit">Generate meme</button>
+</form>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if meme %}
+<div class="result">
+  <img src="data:image/png;base64,{{ meme }}" alt="Generated meme">
+  <p><a download="meme.png" href="data:image/png;base64,{{ meme }}">Download meme</a></p>
+</div>
+{% endif %}
+<footer>🐳 Running inside Docker container: <strong>{{ hostname }}</strong></footer>
+</body>
+</html>
